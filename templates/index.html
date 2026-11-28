@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Expense</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Smart Expense</h1>
+  <div class="actions">
+    <label class="budget">Monthly budget
+      <input id="budget" type="number" min="0" placeholder="0">
+    </label>
+    <button id="seed" class="ghost" type="button">Load sample data</button>
+  </div>
+</header>
+
+<main>
+  <section class="forecast" aria-live="polite">
+    <p class="label">Predicted spending next month</p>
+    <p id="fc-amount" class="big">–</p>
+    <p id="fc-month" class="muted">Add expenses to see a prediction.</p>
+    <ul id="tips" class="tips"></ul>
+  </section>
+
+  <section class="panel add">
+    <h2>Add expense</h2>
+    <form id="form">
+      <input id="amount" type="number" step="0.01" min="0.01" placeholder="Amount" required>
+      <select id="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select>
+      <input id="date" type="date" required>
+      <input id="note" type="text" maxlength="80" placeholder="Note (optional)">
+      <button type="submit">Save expense</button>
+    </form>
+    <p id="msg" class="muted" role="status"></p>
+  </section>
+
+  <section class="panel"><h2>Monthly spending</h2><canvas id="trend" height="140"></canvas></section>
+  <section class="panel"><h2>This month by category</h2><canvas id="cats" height="140"></canvas></section>
+
+  <section class="panel wide">
+    <h2>Unusual expenses</h2>
+    <p class="muted">Flagged by an Isolation Forest model that learns what is normal for each category.</p>
+    <div class="scroll"><table id="anom"><thead><tr><th>Date</th><th>Category</th><th>Amount</th><th>Usual</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="panel wide">
+    <h2>Recent expenses</h2>
+    <div class="scroll"><table id="list"><thead><tr><th>Date</th><th>Category</th><th>Amount</th><th>Note</th><th></th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+:root{--bg:#eef1ee;--surface:#fff;--ink:#16221f;--muted:#5d6b66;--line:#d6ddd8;--accent:#0f6b5c;--alert:#c4402f;--r:10px}
+@media (prefers-color-scheme:dark){:root{--bg:#121a18;--surface:#1a2522;--ink:#e8efec;--muted:#93a39d;--line:#2b3a36;--accent:#4cc3a8;--alert:#ff7d6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:20px 24px}
+h1{margin:0;font-size:1.4rem;letter-spacing:-.01em}
+h2{margin:0 0 12px;font-size:1.05rem}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.budget{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem}
+.budget input{width:110px}
+main{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:0 24px 40px;max-width:1100px;margin:auto}
+.forecast{grid-column:1/-1;padding:28px 24px;border-radius:var(--r);background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.forecast{color:#0d1513}}
+.forecast .big{font-size:clamp(2.4rem,7vw,4rem);font-weight:700;margin:4px 0;letter-spacing:-.03em}
+.forecast .muted,.forecast .label{color:inherit;opacity:.85;margin:0}
+.tips{margin:14px 0 0;padding-left:18px;max-width:70ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.add{grid-column:1/-1}
+.wide{grid-column:1/-1}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+input,select,button{font:inherit;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+button{background:var(--accent);color:#fff;border-color:var(--accent);cursor:pointer;font-weight:600}
+@media (prefers-color-scheme:dark){button{color:#0d1513}}
+button.ghost{background:transparent;color:var(--accent)}
+button.del{background:transparent;color:var(--alert);border-color:transparent;padding:4px 8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted);font-size:.92rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.flag{color:var(--alert);font-weight:600}
+@media (max-width:720px){main{grid-template-columns:1fr;padding:0 14px 30px}.top{padding:16px 14px}}
